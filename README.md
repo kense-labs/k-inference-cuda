@@ -1,6 +1,6 @@
 # k-inference-cuda
 
-K1727 · 显卡计算绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1727 · 显卡计算绑定 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CUDA 风格块/网格核启动配置校验器与确定性归约执行器，强制 32 线程 Warp 对齐与共享内存上限。
 
@@ -11,7 +11,7 @@ CUDA 风格块/网格核启动配置校验器与确定性归约执行器，强�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_cuda;`：
 
 ```sh
-k add kense-labs/k-inference-cuda --version "^0.1.0"
+k add kense-labs/k-inference-cuda --version "^0.1.1"
 k lock
 k audit
 ```
