@@ -1,7 +1,7 @@
 namespace inference_cuda;
 
 import std;
-import .internal.core;
+import .internal.inference_cuda_core;
 
 struct LaunchReceipt {
     ok:              bool = false,
@@ -33,7 +33,7 @@ fn launch_kernel(a: const f64[:], b: const f64[:], grid_dim: i64, block_dim: i64
     return LaunchReceipt {
         ok:              true,
         rc:              0,
-        warps_per_block: core::warp_count(block_dim),
+        warps_per_block: inference_cuda_core::warp_count(block_dim),
         total_threads:   grid_dim * block_dim,
         dot_result:      dot,
     };

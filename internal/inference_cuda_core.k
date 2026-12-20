@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_cuda_core;
 
 import std;
 
