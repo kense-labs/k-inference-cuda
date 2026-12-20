@@ -1,0 +1,8 @@
+{
+  "scope": "CUDA 风格块/网格核启动配置校验器与确定性归约执行器，强制 32 线程 Warp 对齐与共享内存上限。",
+  "domain": "线程块大小（32 倍数与上限 1024）、网格数与共享内存共 24 组状态。",
+  "mutant": [
+    "    if block_dim < 32 || block_dim > 1024 || (block_dim % 32) != 0 || grid_dim < 1 {",
+    "    if block_dim < 32 || block_dim >= 1024 || (block_dim % 32) != 0 || grid_dim < 1 {"
+  ]
+}
