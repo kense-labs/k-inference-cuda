@@ -11,14 +11,14 @@ struct LaunchReceipt {
     dot_result:      f64  = 0.0,
 }
 
-fn cuda_diagnostic(rc: i64) -> const u8[:] {
+inline fn cuda_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid block_dim (multiple of 32 in 32..1024) or grid_dim"; }
     if rc == 2 { return "shared memory exceeds 49152 bytes"; }
     return "mismatched vector lengths";
 }
 
-fn launch_kernel(a: const f64[:], b: const f64[:], grid_dim: i64, block_dim: i64, smem_bytes: i64) -> LaunchReceipt {
+inline fn launch_kernel(a: const f64[:], b: const f64[:], grid_dim: i64, block_dim: i64, smem_bytes: i64) -> LaunchReceipt {
     if block_dim < 32 || block_dim > 1024 || (block_dim % 32) != 0 || grid_dim < 1 {
         return LaunchReceipt { ok: false, rc: 1, .. };
     }
